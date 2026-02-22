@@ -1,0 +1,32 @@
+spring:
+  application:
+    name: sqlAssistant
+  ai:
+    ollama:
+      base-url: http://localhost:11434
+      chat:
+        model: mistral
+        options:
+          temperature: 0.0
+#    openai:
+#      api-key: ${OPENAI_API_KEY}
+#      chat:
+#        options:
+#          model: gpt-4o-mini
+#          temperature: 0.0
+  datasource:
+    url: jdbc:mysql://localhost:3306/sqlAssistant?useSSL=false&serverTimezone=UTC
+    username: root
+    password: root
+    hikari:
+      maximum-pool-size: 10
+      minimum-idle: 2
+      connection-timeout: 30000
+
+  jdbc:
+    template:
+      query-timeout: 5
+
+logging:
+  level:
+    org.springframework.jdbc.core: DEBUG
